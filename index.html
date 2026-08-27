@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>KUBLO — свей своё гнездо из ароматов</title>
+
   <script src="https://cdn.tailwindcss.com"></script>
 
   <style>
@@ -25,6 +26,7 @@
       color: #f4f1eb;
       font-family: Inter, ui-sans-serif, system-ui, -apple-system,
         BlinkMacSystemFont, "Segoe UI", sans-serif;
+      overflow-x: hidden;
     }
 
     .gold-text {
@@ -130,6 +132,207 @@
       background: #0b0b0b;
       color: #fff;
     }
+
+    /* =========================================
+       МОБИЛЬНАЯ ВЕРСИЯ
+       ========================================= */
+
+    @media (max-width: 767px) {
+
+      body {
+        font-size: 15px;
+      }
+
+      .mobile-container {
+        width: 100%;
+        max-width: 100%;
+        padding-left: 20px !important;
+        padding-right: 20px !important;
+      }
+
+      .mobile-header {
+        height: auto !important;
+        min-height: 72px;
+        padding-top: 14px !important;
+        padding-bottom: 14px !important;
+        align-items: flex-start !important;
+        gap: 14px;
+      }
+
+      .mobile-logo-title {
+        font-size: 15px !important;
+      }
+
+      .mobile-logo-subtitle {
+        font-size: 7px !important;
+        letter-spacing: .08em !important;
+      }
+
+      .mobile-logo-icon {
+        width: 36px !important;
+        height: 36px !important;
+        flex-shrink: 0;
+      }
+
+      .mobile-nav {
+        width: 100%;
+        justify-content: flex-start !important;
+        gap: 10px 18px !important;
+        flex-wrap: wrap;
+      }
+
+      .mobile-nav a {
+        font-size: 12px;
+      }
+
+      .mobile-nav .mobile-order-button {
+        padding: 9px 13px !important;
+      }
+
+      .mobile-hero {
+        grid-template-columns: 1fr !important;
+        gap: 42px !important;
+        padding-top: 55px !important;
+        padding-bottom: 65px !important;
+      }
+
+      .mobile-hero-title {
+        font-size: 46px !important;
+      }
+
+      .mobile-hero-text {
+        font-size: 16px !important;
+        line-height: 1.7 !important;
+      }
+
+      .mobile-hero-buttons {
+        flex-direction: column;
+        width: 100%;
+      }
+
+      .mobile-hero-buttons a {
+        width: 100%;
+        text-align: center;
+      }
+
+      .mobile-notes {
+        flex-wrap: wrap;
+        gap: 8px 12px !important;
+        line-height: 1.5;
+      }
+
+      .mobile-hero-image {
+        width: 100% !important;
+      }
+
+      .mobile-hero-image-frame {
+        width: 100% !important;
+        padding: 8px !important;
+      }
+
+      .mobile-hero-image-frame img {
+        width: 100% !important;
+        height: auto !important;
+        min-height: 0 !important;
+        aspect-ratio: 1 / 1;
+        object-fit: cover;
+      }
+
+      .mobile-story {
+        grid-template-columns: 1fr !important;
+        gap: 35px !important;
+      }
+
+      .mobile-section {
+        padding-top: 65px !important;
+        padding-bottom: 65px !important;
+      }
+
+      .mobile-section-title {
+        font-size: 34px !important;
+      }
+
+      .mobile-cards {
+        grid-template-columns: 1fr !important;
+        gap: 16px !important;
+      }
+
+      .mobile-card {
+        padding: 25px !important;
+      }
+
+      .mobile-pricing-card {
+        padding: 26px !important;
+      }
+
+      .mobile-apply {
+        grid-template-columns: 1fr !important;
+        gap: 40px !important;
+      }
+
+      .mobile-apply-title {
+        font-size: 38px !important;
+      }
+
+      .mobile-form {
+        padding: 22px !important;
+      }
+
+      .mobile-form-grid {
+        grid-template-columns: 1fr !important;
+      }
+
+      .mobile-form-full {
+        grid-column: auto !important;
+      }
+
+      .mobile-faq-row {
+        grid-template-columns: 45px 1fr !important;
+        padding: 25px 20px !important;
+      }
+
+      .mobile-faq-title {
+        font-size: 16px !important;
+      }
+
+      .mobile-footer {
+        flex-direction: column;
+        align-items: flex-start !important;
+        gap: 25px;
+      }
+
+      .mobile-footer-links {
+        flex-wrap: wrap;
+        gap: 15px 25px !important;
+      }
+    }
+
+    @media (max-width: 420px) {
+
+      .mobile-hero-title {
+        font-size: 40px !important;
+      }
+
+      .mobile-section-title {
+        font-size: 31px !important;
+      }
+
+      .mobile-apply-title {
+        font-size: 34px !important;
+      }
+
+      .mobile-nav {
+        gap: 8px 13px !important;
+      }
+
+      .mobile-nav a {
+        font-size: 11px;
+      }
+
+      .mobile-logo-subtitle {
+        display: none;
+      }
+    }
   </style>
 </head>
 
@@ -137,10 +340,13 @@
 
   <!-- HEADER -->
   <header class="sticky top-0 z-50 border-b border-white/5 bg-black/90 backdrop-blur-xl">
-    <div class="mx-auto flex h-20 max-w-7xl items-center justify-between px-8">
+
+    <div class="mobile-container mobile-header mx-auto flex max-w-7xl items-center justify-between px-8">
 
       <a href="#" class="flex items-center gap-3">
-        <div class="flex h-10 w-10 items-center justify-center rounded-full border border-[#c9a45b]/60 bg-[#c9a45b]/5">
+
+        <div class="mobile-logo-icon flex h-10 w-10 items-center justify-center rounded-full border border-[#c9a45b]/60 bg-[#c9a45b]/5">
+
           <svg width="21" height="21" viewBox="0 0 24 24" fill="none">
             <path
               d="M5 17.5C7.8 14.9 9.1 12.8 9.1 10.4C9.1 8.2 7.9 6.4 6.1 5.2"
@@ -161,30 +367,47 @@
               stroke-linecap="round"
             />
           </svg>
+
         </div>
 
         <div>
-          <div class="text-lg font-semibold tracking-[0.28em] text-white">
+          <div class="mobile-logo-title text-lg font-semibold tracking-[0.28em] text-white">
             KUBLO
           </div>
-          <div class="text-[10px] tracking-[0.12em] text-[#a98a51]">
+
+          <div class="mobile-logo-subtitle text-[10px] tracking-[0.12em] text-[#a98a51]">
             СВЕЙ СВОЁ ГНЕЗДО ИЗ АРОМАТОВ
           </div>
         </div>
+
       </a>
 
-      <nav class="flex items-center gap-8 text-sm">
-        <a class="nav-link" href="#how">Как заказать</a>
-        <a class="nav-link" href="#pricing">Варианты наборов</a>
-        <a class="nav-link" href="#reviews">Отзывы</a>
-        <a class="nav-link" href="#faq">FAQ</a>
+
+      <nav class="mobile-nav flex items-center gap-8 text-sm">
+
+        <a class="nav-link" href="#how">
+          Как заказать
+        </a>
+
+        <a class="nav-link" href="#pricing">
+          Варианты наборов
+        </a>
+
+        <a class="nav-link" href="#reviews">
+          Отзывы
+        </a>
+
+        <a class="nav-link" href="#faq">
+          FAQ
+        </a>
 
         <a
           href="#apply"
-          class="gold-button rounded-xl px-5 py-3 font-semibold transition"
+          class="mobile-order-button gold-button rounded-xl px-5 py-3 font-semibold transition"
         >
           Оформить заказ
         </a>
+
       </nav>
 
     </div>
@@ -195,7 +418,8 @@
 
     <!-- HERO -->
     <section class="relative overflow-hidden">
-      <div class="mx-auto grid max-w-7xl grid-cols-2 items-center gap-12 px-8 py-20">
+
+      <div class="mobile-container mobile-hero mx-auto grid max-w-7xl grid-cols-2 items-center gap-12 px-8 py-20">
 
         <div class="relative z-10">
 
@@ -203,20 +427,20 @@
             Авторский аромат KUBLO
           </div>
 
-          <h1 class="hero-title max-w-3xl text-6xl font-semibold">
+          <h1 class="mobile-hero-title hero-title max-w-3xl text-6xl font-semibold">
             Свей своё
             <span class="gold-text block">
               гнездо из ароматов
             </span>
           </h1>
 
-          <p class="mt-7 max-w-2xl text-lg leading-8 text-[#a7a7a7]">
+          <p class="mobile-hero-text mt-7 max-w-2xl text-lg leading-8 text-[#a7a7a7]">
             Аромат, который хранит своё тепло. KUBLO — глубокая композиция
             с листьями табака, пряностями, бархатной ванилью и благородными
             древесными нотами.
           </p>
 
-          <div class="mt-8 flex gap-4">
+          <div class="mobile-hero-buttons mt-8 flex gap-4">
 
             <a
               href="#apply"
@@ -234,53 +458,61 @@
 
           </div>
 
-          <div class="mt-10 flex items-center gap-4 text-xs text-[#777]">
+          <div class="mobile-notes mt-10 flex items-center gap-4 text-xs text-[#777]">
+
             <span>Листья табака</span>
+
             <span class="h-1 w-1 rounded-full bg-[#c9a45b]"></span>
+
             <span>Пряности</span>
+
             <span class="h-1 w-1 rounded-full bg-[#c9a45b]"></span>
+
             <span>Ваниль</span>
+
             <span class="h-1 w-1 rounded-full bg-[#c9a45b]"></span>
+
             <span>Древесные ноты</span>
+
           </div>
 
         </div>
 
 
-        <!--
-          ВАЖНО:
-          Здесь должна находиться именно ваша исходная картинка KUBLO
-          без изменения содержимого.
-          
-          Для полностью автономного index.html изображение необходимо
-          встроить как data:image/jpeg;base64,...
-          
-          Вставьте сюда base64-код исходного файла kublo_hero.jpg.
-        -->
-        <div class="relative flex items-center justify-center">
+        <!-- HERO IMAGE -->
+
+        <div class="mobile-hero-image relative flex items-center justify-center">
 
           <div class="absolute h-[460px] w-[460px] rounded-full bg-[#c9a45b]/10 blur-[90px]"></div>
 
-          <div class="relative overflow-hidden rounded-3xl border border-[#c9a45b]/25 bg-black p-3 shadow-[0_35px_80px_rgba(0,0,0,.7)]">
+          <div class="mobile-hero-image-frame relative overflow-hidden rounded-3xl border border-[#c9a45b]/25 bg-black p-3 shadow-[0_35px_80px_rgba(0,0,0,.7)]">
+
+            <!--
+              ЗДЕСЬ ОСТАВЛЕНА ВАША КАРТИНКА.
+              Если у вас уже был встроен base64-код изображения,
+              просто оставьте его здесь без изменений.
+            -->
 
             <img src="https://i.yapx.ru/eJOOw.jpg" alt="Смотреть на фотохостинг сайте yapx.ru"></a>
-            
 
           </div>
+
         </div>
 
       </div>
+
     </section>
 
 
     <!-- STORY -->
     <section class="border-y border-white/5 bg-[#080808]">
 
-      <div class="mx-auto max-w-7xl px-8 py-16">
+      <div class="mobile-container mx-auto max-w-7xl px-8 py-16">
 
-        <div class="grid grid-cols-[1fr_1.4fr] gap-20">
+        <div class="mobile-story grid grid-cols-[1fr_1.4fr] gap-20">
 
           <div>
+
             <div class="section-label mb-4">
               Философия KUBLO
             </div>
@@ -292,7 +524,9 @@
                 куда хочется возвращаться.
               </span>
             </h2>
+
           </div>
+
 
           <div class="space-y-5 text-[15px] leading-7 text-[#9d9d9d]">
 
@@ -334,14 +568,15 @@
 
 
     <!-- HOW -->
-    <section id="how" class="mx-auto max-w-7xl px-8 py-24">
+    <section id="how" class="mobile-section mobile-container mx-auto max-w-7xl px-8 py-24">
 
       <div class="mb-12">
+
         <div class="section-label mb-4">
           Простой процесс
         </div>
 
-        <h2 class="text-4xl font-semibold tracking-tight">
+        <h2 class="mobile-section-title text-4xl font-semibold tracking-tight">
           Как заказать
         </h2>
 
@@ -349,12 +584,14 @@
           Выберите набор, оставьте контакты — мы свяжемся с вами
           и уточним детали заказа.
         </p>
+
       </div>
 
 
-      <div class="grid grid-cols-3 gap-6">
+      <div class="mobile-cards grid grid-cols-3 gap-6">
 
-        <article class="card rounded-2xl p-8">
+        <article class="mobile-card card rounded-2xl p-8">
+
           <div class="mb-8 text-5xl font-light text-[#c9a45b]/25">
             01
           </div>
@@ -367,10 +604,12 @@
             Определитесь с форматом KUBLO — от базового набора
             до полного парфюмерного комплекта.
           </p>
+
         </article>
 
 
-        <article class="card rounded-2xl p-8">
+        <article class="mobile-card card rounded-2xl p-8">
+
           <div class="mb-8 text-5xl font-light text-[#c9a45b]/25">
             02
           </div>
@@ -383,10 +622,12 @@
             Укажите имя, телефон и выбранный набор.
             Комментарий можно добавить по желанию.
           </p>
+
         </article>
 
 
-        <article class="card rounded-2xl p-8">
+        <article class="mobile-card card rounded-2xl p-8">
+
           <div class="mb-8 text-5xl font-light text-[#c9a45b]/25">
             03
           </div>
@@ -399,6 +640,7 @@
             Мы подтвердим заказ, согласуем детали доставки
             и отправим выбранный аромат.
           </p>
+
         </article>
 
       </div>
@@ -409,27 +651,29 @@
     <!-- PRICING -->
     <section id="pricing" class="border-y border-white/5 bg-[#080808]">
 
-      <div class="mx-auto max-w-7xl px-8 py-24">
+      <div class="mobile-section mobile-container mx-auto max-w-7xl px-8 py-24">
 
         <div class="mb-12">
+
           <div class="section-label mb-4">
             Коллекция
           </div>
 
-          <h2 class="text-4xl font-semibold tracking-tight">
+          <h2 class="mobile-section-title text-4xl font-semibold tracking-tight">
             Варианты наборов
           </h2>
 
           <p class="mt-4 text-[#858585]">
             Три формата, чтобы выбрать свой способ знакомства с KUBLO.
           </p>
+
         </div>
 
 
-        <div class="grid grid-cols-3 gap-6">
+        <div class="mobile-cards grid grid-cols-3 gap-6">
 
           <!-- START -->
-          <article class="card rounded-2xl p-8">
+          <article class="mobile-pricing-card card rounded-2xl p-8">
 
             <div class="text-sm font-semibold tracking-[.18em] text-[#c9a45b]">
               START
@@ -463,7 +707,7 @@
 
 
           <!-- PLUS -->
-          <article class="relative rounded-2xl border border-[#c9a45b]/45 bg-gradient-to-br from-[#15130f] to-[#080808] p-8 shadow-[0_25px_70px_rgba(201,164,91,.08)]">
+          <article class="mobile-pricing-card relative rounded-2xl border border-[#c9a45b]/45 bg-gradient-to-br from-[#15130f] to-[#080808] p-8 shadow-[0_25px_70px_rgba(201,164,91,.08)]">
 
             <div class="absolute -top-3 left-8 rounded-full bg-gradient-to-r from-[#f0d28a] to-[#9a7131] px-3 py-1 text-[10px] font-bold tracking-[.16em] text-black">
               ПОПУЛЯРНЫЙ
@@ -501,7 +745,7 @@
 
 
           <!-- PRO -->
-          <article class="card rounded-2xl p-8">
+          <article class="mobile-pricing-card card rounded-2xl p-8">
 
             <div class="text-sm font-semibold tracking-[.18em] text-[#c9a45b]">
               PRO
@@ -541,9 +785,9 @@
 
 
     <!-- APPLY -->
-    <section id="apply" class="mx-auto max-w-7xl px-8 py-24">
+    <section id="apply" class="mobile-section mobile-container mx-auto max-w-7xl px-8 py-24">
 
-      <div class="grid grid-cols-2 gap-20">
+      <div class="mobile-apply grid grid-cols-2 gap-20">
 
         <div class="flex flex-col justify-center">
 
@@ -551,7 +795,7 @@
             Ваш KUBLO
           </div>
 
-          <h2 class="max-w-xl text-5xl font-semibold leading-tight tracking-tight">
+          <h2 class="mobile-apply-title max-w-xl text-5xl font-semibold leading-tight tracking-tight">
             Оформите заказ
             <span class="gold-text">
               своего аромата
@@ -566,11 +810,11 @@
         </div>
 
 
-        <div class="card rounded-3xl p-9">
+        <div class="mobile-form card rounded-3xl p-9">
 
           <form id="orderForm" novalidate>
 
-            <div class="grid grid-cols-2 gap-5">
+            <div class="mobile-form-grid grid grid-cols-2 gap-5">
 
               <div>
                 <label
@@ -608,7 +852,7 @@
               </div>
 
 
-              <div class="col-span-2">
+              <div class="mobile-form-full col-span-2">
 
                 <label
                   for="tariff"
@@ -622,6 +866,7 @@
                   name="tariff"
                   class="input-field w-full rounded-xl px-4 py-3.5 text-sm"
                 >
+
                   <option value="">
                     Выберите набор
                   </option>
@@ -637,12 +882,13 @@
                   <option value="Pro">
                     Pro — 11 900 ₽
                   </option>
+
                 </select>
 
               </div>
 
 
-              <div class="col-span-2">
+              <div class="mobile-form-full col-span-2">
 
                 <label
                   for="comment"
@@ -690,7 +936,7 @@
     <!-- REVIEWS -->
     <section id="reviews" class="border-y border-white/5 bg-[#080808]">
 
-      <div class="mx-auto max-w-7xl px-8 py-24">
+      <div class="mobile-section mobile-container mx-auto max-w-7xl px-8 py-24">
 
         <div class="mb-12">
 
@@ -698,16 +944,17 @@
             Отзывы
           </div>
 
-          <h2 class="text-4xl font-semibold tracking-tight">
+          <h2 class="mobile-section-title text-4xl font-semibold tracking-tight">
             KUBLO уже нашёл своё место
           </h2>
 
         </div>
 
 
-        <div class="grid grid-cols-3 gap-6">
+        <div class="mobile-cards grid grid-cols-3 gap-6">
 
-          <article class="card rounded-2xl p-8">
+          <article class="mobile-card card rounded-2xl p-8">
+
             <div class="mb-6 text-[#d3ae62]">
               ★★★★★
             </div>
@@ -719,6 +966,7 @@
             </p>
 
             <div class="mt-7 border-t border-white/5 pt-5">
+
               <div class="text-sm font-semibold">
                 Анна
               </div>
@@ -726,11 +974,13 @@
               <div class="mt-1 text-xs text-[#666]">
                 Москва
               </div>
+
             </div>
+
           </article>
 
 
-          <article class="card rounded-2xl p-8">
+          <article class="mobile-card card rounded-2xl p-8">
 
             <div class="mb-6 text-[#d3ae62]">
               ★★★★★
@@ -742,6 +992,7 @@
             </p>
 
             <div class="mt-7 border-t border-white/5 pt-5">
+
               <div class="text-sm font-semibold">
                 Максим
               </div>
@@ -749,12 +1000,13 @@
               <div class="mt-1 text-xs text-[#666]">
                 Санкт-Петербург
               </div>
+
             </div>
 
           </article>
 
 
-          <article class="card rounded-2xl p-8">
+          <article class="mobile-card card rounded-2xl p-8">
 
             <div class="mb-6 text-[#d3ae62]">
               ★★★★★
@@ -788,7 +1040,7 @@
 
 
     <!-- FAQ -->
-    <section id="faq" class="mx-auto max-w-7xl px-8 py-24">
+    <section id="faq" class="mobile-section mobile-container mx-auto max-w-7xl px-8 py-24">
 
       <div class="mb-12">
 
@@ -796,7 +1048,7 @@
           Вопросы
         </div>
 
-        <h2 class="text-4xl font-semibold tracking-tight">
+        <h2 class="mobile-section-title text-4xl font-semibold tracking-tight">
           FAQ
         </h2>
 
@@ -805,7 +1057,7 @@
 
       <div class="overflow-hidden rounded-3xl border border-[#c9a45b]/20 bg-[#0a0a0a]">
 
-        <div class="grid grid-cols-[80px_1fr] border-b border-white/10 px-8 py-8">
+        <div class="mobile-faq-row grid grid-cols-[80px_1fr] border-b border-white/10 px-8 py-8">
 
           <div class="text-sm font-semibold text-[#c9a45b]">
             01
@@ -813,7 +1065,7 @@
 
           <div>
 
-            <h3 class="text-lg font-semibold">
+            <h3 class="mobile-faq-title text-lg font-semibold">
               Что входит в набор?
             </h3>
 
@@ -829,7 +1081,7 @@
         </div>
 
 
-        <div class="grid grid-cols-[80px_1fr] border-b border-white/10 px-8 py-8">
+        <div class="mobile-faq-row grid grid-cols-[80px_1fr] border-b border-white/10 px-8 py-8">
 
           <div class="text-sm font-semibold text-[#c9a45b]">
             02
@@ -837,7 +1089,7 @@
 
           <div>
 
-            <h3 class="text-lg font-semibold">
+            <h3 class="mobile-faq-title text-lg font-semibold">
               Как оформить заказ?
             </h3>
 
@@ -852,7 +1104,7 @@
         </div>
 
 
-        <div class="grid grid-cols-[80px_1fr] border-b border-white/10 px-8 py-8">
+        <div class="mobile-faq-row grid grid-cols-[80px_1fr] border-b border-white/10 px-8 py-8">
 
           <div class="text-sm font-semibold text-[#c9a45b]">
             03
@@ -860,7 +1112,7 @@
 
           <div>
 
-            <h3 class="text-lg font-semibold">
+            <h3 class="mobile-faq-title text-lg font-semibold">
               Куда осуществляется доставка?
             </h3>
 
@@ -874,7 +1126,7 @@
         </div>
 
 
-        <div class="grid grid-cols-[80px_1fr] border-b border-white/10 px-8 py-8">
+        <div class="mobile-faq-row grid grid-cols-[80px_1fr] border-b border-white/10 px-8 py-8">
 
           <div class="text-sm font-semibold text-[#c9a45b]">
             04
@@ -882,7 +1134,7 @@
 
           <div>
 
-            <h3 class="text-lg font-semibold">
+            <h3 class="mobile-faq-title text-lg font-semibold">
               Как раскрывается аромат KUBLO?
             </h3>
 
@@ -897,7 +1149,7 @@
         </div>
 
 
-        <div class="grid grid-cols-[80px_1fr] px-8 py-8">
+        <div class="mobile-faq-row grid grid-cols-[80px_1fr] px-8 py-8">
 
           <div class="text-sm font-semibold text-[#c9a45b]">
             05
@@ -905,7 +1157,7 @@
 
           <div>
 
-            <h3 class="text-lg font-semibold">
+            <h3 class="mobile-faq-title text-lg font-semibold">
               Можно ли заказать набор в подарок?
             </h3>
 
@@ -929,7 +1181,7 @@
   <!-- FOOTER -->
   <footer class="border-t border-white/5 bg-[#030303]">
 
-    <div class="mx-auto flex max-w-7xl items-center justify-between px-8 py-8">
+    <div class="mobile-container mobile-footer mx-auto flex max-w-7xl items-center justify-between px-8 py-8">
 
       <div>
 
@@ -944,7 +1196,7 @@
       </div>
 
 
-      <div class="flex items-center gap-7 text-xs text-[#707070]">
+      <div class="mobile-footer-links flex items-center gap-7 text-xs text-[#707070]">
 
         <a href="#how" class="nav-link">
           Как заказать
