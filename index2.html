@@ -1,0 +1,986 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KUBLO — свей своё гнездо из ароматов</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    :root {
+      --gold: #c9a45b;
+      --gold-light: #f0d28a;
+      --gold-dark: #8b672f;
+      --black: #050505;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background:
+        radial-gradient(circle at 80% 5%, rgba(201,164,91,.09), transparent 28%),
+        #050505;
+      color: #f4f1eb;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system,
+        BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    .gold-text {
+      background: linear-gradient(
+        135deg,
+        #fff1bd 0%,
+        #d5ad61 40%,
+        #8d682e 72%,
+        #f1d58f 100%
+      );
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .gold-button {
+      background: linear-gradient(
+        135deg,
+        #f1d58f 0%,
+        #c7a057 48%,
+        #8d672e 100%
+      );
+      color: #080808;
+      box-shadow: 0 12px 35px rgba(201,164,91,.16);
+    }
+
+    .gold-button:hover {
+      filter: brightness(1.08);
+      box-shadow: 0 16px 42px rgba(201,164,91,.23);
+    }
+
+    .outline-button {
+      border: 1px solid rgba(201,164,91,.5);
+      color: #e5c77f;
+      background: rgba(201,164,91,.035);
+    }
+
+    .outline-button:hover {
+      background: rgba(201,164,91,.1);
+      border-color: rgba(201,164,91,.75);
+    }
+
+    .card {
+      background:
+        linear-gradient(
+          145deg,
+          rgba(20,20,20,.96),
+          rgba(8,8,8,.98)
+        );
+      border: 1px solid rgba(201,164,91,.16);
+      box-shadow: 0 20px 60px rgba(0,0,0,.34);
+    }
+
+    .nav-link {
+      color: #a7a7a7;
+      transition: color .2s ease;
+    }
+
+    .nav-link:hover {
+      color: #e2c47b;
+    }
+
+    .section-label {
+      color: #b9934d;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .hero-title {
+      letter-spacing: -.055em;
+      line-height: .98;
+    }
+
+    .gold-line {
+      height: 1px;
+      background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(201,164,91,.75),
+        transparent
+      );
+    }
+
+    .input-field {
+      background: #090909;
+      border: 1px solid rgba(255,255,255,.11);
+      color: #f4f1eb;
+      outline: none;
+    }
+
+    .input-field::placeholder {
+      color: #666;
+    }
+
+    .input-field:focus {
+      border-color: rgba(201,164,91,.7);
+      box-shadow: 0 0 0 3px rgba(201,164,91,.08);
+    }
+
+    select.input-field option {
+      background: #0b0b0b;
+      color: #fff;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- HEADER -->
+  <header class="sticky top-0 z-50 border-b border-white/5 bg-black/90 backdrop-blur-xl">
+    <div class="mx-auto flex h-20 max-w-7xl items-center justify-between px-8">
+
+      <a href="#" class="flex items-center gap-3">
+        <div class="flex h-10 w-10 items-center justify-center rounded-full border border-[#c9a45b]/60 bg-[#c9a45b]/5">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none">
+            <path
+              d="M5 17.5C7.8 14.9 9.1 12.8 9.1 10.4C9.1 8.2 7.9 6.4 6.1 5.2"
+              stroke="#d9b66c"
+              stroke-width="1.4"
+              stroke-linecap="round"
+            />
+            <path
+              d="M19 17.5C16.2 14.9 14.9 12.8 14.9 10.4C14.9 8.2 16.1 6.4 17.9 5.2"
+              stroke="#d9b66c"
+              stroke-width="1.4"
+              stroke-linecap="round"
+            />
+            <path
+              d="M7 17.5C9.2 19.1 14.8 19.1 17 17.5"
+              stroke="#d9b66c"
+              stroke-width="1.4"
+              stroke-linecap="round"
+            />
+          </svg>
+        </div>
+
+        <div>
+          <div class="text-lg font-semibold tracking-[0.28em] text-white">
+            KUBLO
+          </div>
+          <div class="text-[10px] tracking-[0.12em] text-[#a98a51]">
+            СВЕЙ СВОЁ ГНЕЗДО ИЗ АРОМАТОВ
+          </div>
+        </div>
+      </a>
+
+      <nav class="flex items-center gap-8 text-sm">
+        <a class="nav-link" href="#how">Как заказать</a>
+        <a class="nav-link" href="#pricing">Варианты наборов</a>
+        <a class="nav-link" href="#reviews">Отзывы</a>
+        <a class="nav-link" href="#faq">FAQ</a>
+
+        <a
+          href="#apply"
+          class="gold-button rounded-xl px-5 py-3 font-semibold transition"
+        >
+          Оформить заказ
+        </a>
+      </nav>
+
+    </div>
+  </header>
+
+
+  <main>
+
+    <!-- HERO -->
+    <section class="relative overflow-hidden">
+      <div class="mx-auto grid max-w-7xl grid-cols-2 items-center gap-12 px-8 py-20">
+
+        <div class="relative z-10">
+
+          <div class="section-label mb-5">
+            Авторский аромат KUBLO
+          </div>
+
+          <h1 class="hero-title max-w-3xl text-6xl font-semibold">
+            Свей своё
+            <span class="gold-text block">
+              гнездо из ароматов
+            </span>
+          </h1>
+
+          <p class="mt-7 max-w-2xl text-lg leading-8 text-[#a7a7a7]">
+            Аромат, который хранит своё тепло. KUBLO — глубокая композиция
+            с листьями табака, пряностями, бархатной ванилью и благородными
+            древесными нотами.
+          </p>
+
+          <div class="mt-8 flex gap-4">
+
+            <a
+              href="#apply"
+              class="gold-button rounded-xl px-7 py-4 text-sm font-semibold transition"
+            >
+              Оформить заказ
+            </a>
+
+            <a
+              href="#pricing"
+              class="outline-button rounded-xl px-7 py-4 text-sm font-semibold transition"
+            >
+              Посмотреть наборы
+            </a>
+
+          </div>
+
+          <div class="mt-10 flex items-center gap-4 text-xs text-[#777]">
+            <span>Листья табака</span>
+            <span class="h-1 w-1 rounded-full bg-[#c9a45b]"></span>
+            <span>Пряности</span>
+            <span class="h-1 w-1 rounded-full bg-[#c9a45b]"></span>
+            <span>Ваниль</span>
+            <span class="h-1 w-1 rounded-full bg-[#c9a45b]"></span>
+            <span>Древесные ноты</span>
+          </div>
+
+        </div>
+
+
+        <!--
+          ВАЖНО:
+          Здесь должна находиться именно ваша исходная картинка KUBLO
+          без изменения содержимого.
+          
+          Для полностью автономного index.html изображение необходимо
+          встроить как data:image/jpeg;base64,...
+          
+          Вставьте сюда base64-код исходного файла kublo_hero.jpg.
+        -->
+        <div class="relative flex items-center justify-center">
+
+          <div class="absolute h-[460px] w-[460px] rounded-full bg-[#c9a45b]/10 blur-[90px]"></div>
+
+          <div class="relative overflow-hidden rounded-3xl border border-[#c9a45b]/25 bg-black p-3 shadow-[0_35px_80px_rgba(0,0,0,.7)]">
+
+            <img src="https://i.yapx.ru/eJOOw.jpg" alt="Смотреть на фотохостинг сайте yapx.ru"></a>
+            
+
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- STORY -->
+    <section class="border-y border-white/5 bg-[#080808]">
+
+      <div class="mx-auto max-w-7xl px-8 py-16">
+
+        <div class="grid grid-cols-[1fr_1.4fr] gap-20">
+
+          <div>
+            <div class="section-label mb-4">
+              Философия KUBLO
+            </div>
+
+            <h2 class="text-4xl font-semibold tracking-tight">
+              Аромат места,
+              <br>
+              <span class="gold-text">
+                куда хочется возвращаться.
+              </span>
+            </h2>
+          </div>
+
+          <div class="space-y-5 text-[15px] leading-7 text-[#9d9d9d]">
+
+            <p>
+              Там, где ветви переплетаются, рождается гнездо — место силы,
+              покоя и тайны. Так появился KUBLO — аромат, вдохновлённый
+              природным гнездом, где хрупкость встречается с силой,
+              а тепло сохраняется внутри.
+            </p>
+
+            <p>
+              Первое впечатление — листья табака и пряности:
+              глубокие, терпкие, с лёгкой дымной горчинкой.
+            </p>
+
+            <p>
+              В сердце раскрывается бархатная ваниль, смягчая пряный
+              характер и добавляя аромату тёплую, почти медовую глубину.
+            </p>
+
+            <p>
+              В шлейфе остаются древесные ноты — сухие, благородные
+              и спокойные, словно тёмные ветви, из которых сплетено
+              старинное гнездо.
+            </p>
+
+            <p class="text-[#d2b56f]">
+              KUBLO — это аромат убежища.
+              Аромат места, куда хочется возвращаться.
+            </p>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- HOW -->
+    <section id="how" class="mx-auto max-w-7xl px-8 py-24">
+
+      <div class="mb-12">
+        <div class="section-label mb-4">
+          Простой процесс
+        </div>
+
+        <h2 class="text-4xl font-semibold tracking-tight">
+          Как заказать
+        </h2>
+
+        <p class="mt-4 max-w-xl text-[#858585]">
+          Выберите набор, оставьте контакты — мы свяжемся с вами
+          и уточним детали заказа.
+        </p>
+      </div>
+
+
+      <div class="grid grid-cols-3 gap-6">
+
+        <article class="card rounded-2xl p-8">
+          <div class="mb-8 text-5xl font-light text-[#c9a45b]/25">
+            01
+          </div>
+
+          <h3 class="text-xl font-semibold">
+            Выберите набор
+          </h3>
+
+          <p class="mt-3 leading-7 text-[#858585]">
+            Определитесь с форматом KUBLO — от базового набора
+            до полного парфюмерного комплекта.
+          </p>
+        </article>
+
+
+        <article class="card rounded-2xl p-8">
+          <div class="mb-8 text-5xl font-light text-[#c9a45b]/25">
+            02
+          </div>
+
+          <h3 class="text-xl font-semibold">
+            Оставьте заявку
+          </h3>
+
+          <p class="mt-3 leading-7 text-[#858585]">
+            Укажите имя, телефон и выбранный набор.
+            Комментарий можно добавить по желанию.
+          </p>
+        </article>
+
+
+        <article class="card rounded-2xl p-8">
+          <div class="mb-8 text-5xl font-light text-[#c9a45b]/25">
+            03
+          </div>
+
+          <h3 class="text-xl font-semibold">
+            Получите заказ
+          </h3>
+
+          <p class="mt-3 leading-7 text-[#858585]">
+            Мы подтвердим заказ, согласуем детали доставки
+            и отправим выбранный аромат.
+          </p>
+        </article>
+
+      </div>
+
+    </section>
+
+
+    <!-- PRICING -->
+    <section id="pricing" class="border-y border-white/5 bg-[#080808]">
+
+      <div class="mx-auto max-w-7xl px-8 py-24">
+
+        <div class="mb-12">
+          <div class="section-label mb-4">
+            Коллекция
+          </div>
+
+          <h2 class="text-4xl font-semibold tracking-tight">
+            Варианты наборов
+          </h2>
+
+          <p class="mt-4 text-[#858585]">
+            Три формата, чтобы выбрать свой способ знакомства с KUBLO.
+          </p>
+        </div>
+
+
+        <div class="grid grid-cols-3 gap-6">
+
+          <!-- START -->
+          <article class="card rounded-2xl p-8">
+
+            <div class="text-sm font-semibold tracking-[.18em] text-[#c9a45b]">
+              START
+            </div>
+
+            <h3 class="mt-3 text-2xl font-semibold">
+              Первое знакомство
+            </h3>
+
+            <div class="mt-8 text-4xl font-semibold">
+              4 900 ₽
+            </div>
+
+            <div class="gold-line my-7"></div>
+
+            <ul class="space-y-4 text-sm text-[#a0a0a0]">
+              <li>✓ Аромат KUBLO в компактном формате</li>
+              <li>✓ Фирменная упаковка</li>
+              <li>✓ Карточка с парфюмерной композицией</li>
+              <li>✓ Доставка по России</li>
+            </ul>
+
+            <a
+              href="#apply"
+              class="outline-button mt-8 block rounded-xl px-5 py-3.5 text-center text-sm font-semibold transition"
+            >
+              Выбрать
+            </a>
+
+          </article>
+
+
+          <!-- PLUS -->
+          <article class="relative rounded-2xl border border-[#c9a45b]/45 bg-gradient-to-br from-[#15130f] to-[#080808] p-8 shadow-[0_25px_70px_rgba(201,164,91,.08)]">
+
+            <div class="absolute -top-3 left-8 rounded-full bg-gradient-to-r from-[#f0d28a] to-[#9a7131] px-3 py-1 text-[10px] font-bold tracking-[.16em] text-black">
+              ПОПУЛЯРНЫЙ
+            </div>
+
+            <div class="text-sm font-semibold tracking-[.18em] text-[#e1bf76]">
+              PLUS
+            </div>
+
+            <h3 class="mt-3 text-2xl font-semibold">
+              Полный ритуал
+            </h3>
+
+            <div class="mt-8 text-4xl font-semibold">
+              7 900 ₽
+            </div>
+
+            <div class="gold-line my-7"></div>
+
+            <ul class="space-y-4 text-sm text-[#a9a9a9]">
+              <li>✓ Полноразмерный аромат KUBLO</li>
+              <li>✓ Подарочная упаковка</li>
+              <li>✓ Парфюмерная карточка</li>
+              <li>✓ Доставка по России</li>
+            </ul>
+
+            <a
+              href="#apply"
+              class="gold-button mt-8 block rounded-xl px-5 py-3.5 text-center text-sm font-semibold transition"
+            >
+              Выбрать
+            </a>
+
+          </article>
+
+
+          <!-- PRO -->
+          <article class="card rounded-2xl p-8">
+
+            <div class="text-sm font-semibold tracking-[.18em] text-[#c9a45b]">
+              PRO
+            </div>
+
+            <h3 class="mt-3 text-2xl font-semibold">
+              Коллекционный
+            </h3>
+
+            <div class="mt-8 text-4xl font-semibold">
+              11 900 ₽
+            </div>
+
+            <div class="gold-line my-7"></div>
+
+            <ul class="space-y-4 text-sm text-[#a0a0a0]">
+              <li>✓ Полноразмерный KUBLO</li>
+              <li>✓ Премиальная подарочная упаковка</li>
+              <li>✓ Дополнительный мини-флакон</li>
+              <li>✓ Приоритетная доставка</li>
+            </ul>
+
+            <a
+              href="#apply"
+              class="outline-button mt-8 block rounded-xl px-5 py-3.5 text-center text-sm font-semibold transition"
+            >
+              Выбрать
+            </a>
+
+          </article>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- APPLY -->
+    <section id="apply" class="mx-auto max-w-7xl px-8 py-24">
+
+      <div class="grid grid-cols-2 gap-20">
+
+        <div class="flex flex-col justify-center">
+
+          <div class="section-label mb-4">
+            Ваш KUBLO
+          </div>
+
+          <h2 class="max-w-xl text-5xl font-semibold leading-tight tracking-tight">
+            Оформите заказ
+            <span class="gold-text">
+              своего аромата
+            </span>
+          </h2>
+
+          <p class="mt-6 max-w-xl text-[16px] leading-8 text-[#858585]">
+            Оставьте контакты — мы свяжемся с вами в течение дня,
+            ответим на вопросы и подтвердим выбранный набор.
+          </p>
+
+        </div>
+
+
+        <div class="card rounded-3xl p-9">
+
+          <form id="orderForm" novalidate>
+
+            <div class="grid grid-cols-2 gap-5">
+
+              <div>
+                <label
+                  for="name"
+                  class="mb-2 block text-sm text-[#b3b3b3]"
+                >
+                  Имя
+                </label>
+
+                <input
+                  id="name"
+                  name="name"
+                  type="text"
+                  class="input-field w-full rounded-xl px-4 py-3.5 text-sm"
+                  placeholder="Ваше имя"
+                >
+              </div>
+
+
+              <div>
+                <label
+                  for="phone"
+                  class="mb-2 block text-sm text-[#b3b3b3]"
+                >
+                  Телефон
+                </label>
+
+                <input
+                  id="phone"
+                  name="phone"
+                  type="tel"
+                  class="input-field w-full rounded-xl px-4 py-3.5 text-sm"
+                  placeholder="+7 (___) ___-__-__"
+                >
+              </div>
+
+
+              <div class="col-span-2">
+
+                <label
+                  for="tariff"
+                  class="mb-2 block text-sm text-[#b3b3b3]"
+                >
+                  Выбранный набор
+                </label>
+
+                <select
+                  id="tariff"
+                  name="tariff"
+                  class="input-field w-full rounded-xl px-4 py-3.5 text-sm"
+                >
+                  <option value="">
+                    Выберите набор
+                  </option>
+
+                  <option value="Start">
+                    Start — 4 900 ₽
+                  </option>
+
+                  <option value="Plus">
+                    Plus — 7 900 ₽
+                  </option>
+
+                  <option value="Pro">
+                    Pro — 11 900 ₽
+                  </option>
+                </select>
+
+              </div>
+
+
+              <div class="col-span-2">
+
+                <label
+                  for="comment"
+                  class="mb-2 block text-sm text-[#b3b3b3]"
+                >
+                  Комментарий
+                  <span class="text-[#666]">
+                    (необязательно)
+                  </span>
+                </label>
+
+                <textarea
+                  id="comment"
+                  name="comment"
+                  rows="4"
+                  class="input-field w-full resize-none rounded-xl px-4 py-3.5 text-sm"
+                  placeholder="Ваш комментарий"
+                ></textarea>
+
+              </div>
+
+            </div>
+
+
+            <button
+              type="submit"
+              class="gold-button mt-6 w-full rounded-xl px-6 py-4 text-sm font-semibold transition"
+            >
+              Отправить заявку
+            </button>
+
+            <p class="mt-4 text-center text-[11px] leading-5 text-[#666]">
+              Нажимая кнопку, вы соглашаетесь с обработкой персональных данных.
+            </p>
+
+          </form>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- REVIEWS -->
+    <section id="reviews" class="border-y border-white/5 bg-[#080808]">
+
+      <div class="mx-auto max-w-7xl px-8 py-24">
+
+        <div class="mb-12">
+
+          <div class="section-label mb-4">
+            Отзывы
+          </div>
+
+          <h2 class="text-4xl font-semibold tracking-tight">
+            KUBLO уже нашёл своё место
+          </h2>
+
+        </div>
+
+
+        <div class="grid grid-cols-3 gap-6">
+
+          <article class="card rounded-2xl p-8">
+            <div class="mb-6 text-[#d3ae62]">
+              ★★★★★
+            </div>
+
+            <p class="leading-7 text-[#a0a0a0]">
+              «Очень цельный аромат. Сначала чувствуется табак и специи,
+              потом появляется мягкая ваниль. На коже раскрывается
+              особенно красиво».
+            </p>
+
+            <div class="mt-7 border-t border-white/5 pt-5">
+              <div class="text-sm font-semibold">
+                Анна
+              </div>
+
+              <div class="mt-1 text-xs text-[#666]">
+                Москва
+              </div>
+            </div>
+          </article>
+
+
+          <article class="card rounded-2xl p-8">
+
+            <div class="mb-6 text-[#d3ae62]">
+              ★★★★★
+            </div>
+
+            <p class="leading-7 text-[#a0a0a0]">
+              «Понравилось, что аромат не пытается быть громким.
+              Он спокойный, тёплый и очень собранный. Получаю комплименты».
+            </p>
+
+            <div class="mt-7 border-t border-white/5 pt-5">
+              <div class="text-sm font-semibold">
+                Максим
+              </div>
+
+              <div class="mt-1 text-xs text-[#666]">
+                Санкт-Петербург
+              </div>
+            </div>
+
+          </article>
+
+
+          <article class="card rounded-2xl p-8">
+
+            <div class="mb-6 text-[#d3ae62]">
+              ★★★★★
+            </div>
+
+            <p class="leading-7 text-[#a0a0a0]">
+              «Заказывала как подарок, но в итоге оставила себе.
+              Очень красивая упаковка и сам аромат ощущается
+              действительно особенным».
+            </p>
+
+            <div class="mt-7 border-t border-white/5 pt-5">
+
+              <div class="text-sm font-semibold">
+                Елена
+              </div>
+
+              <div class="mt-1 text-xs text-[#666]">
+                Казань
+              </div>
+
+            </div>
+
+          </article>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- FAQ -->
+    <section id="faq" class="mx-auto max-w-7xl px-8 py-24">
+
+      <div class="mb-12">
+
+        <div class="section-label mb-4">
+          Вопросы
+        </div>
+
+        <h2 class="text-4xl font-semibold tracking-tight">
+          FAQ
+        </h2>
+
+      </div>
+
+
+      <div class="overflow-hidden rounded-3xl border border-[#c9a45b]/20 bg-[#0a0a0a]">
+
+        <div class="grid grid-cols-[80px_1fr] border-b border-white/10 px-8 py-8">
+
+          <div class="text-sm font-semibold text-[#c9a45b]">
+            01
+          </div>
+
+          <div>
+
+            <h3 class="text-lg font-semibold">
+              Что входит в набор?
+            </h3>
+
+            <p class="mt-3 text-sm leading-7 text-[#858585]">
+              Состав зависит от выбранного формата. В каждом наборе
+              есть аромат KUBLO, фирменная упаковка и информационная
+              карточка. В расширенных наборах добавляются
+              дополнительные позиции.
+            </p>
+
+          </div>
+
+        </div>
+
+
+        <div class="grid grid-cols-[80px_1fr] border-b border-white/10 px-8 py-8">
+
+          <div class="text-sm font-semibold text-[#c9a45b]">
+            02
+          </div>
+
+          <div>
+
+            <h3 class="text-lg font-semibold">
+              Как оформить заказ?
+            </h3>
+
+            <p class="mt-3 text-sm leading-7 text-[#858585]">
+              Выберите подходящий набор, заполните форму и оставьте
+              номер телефона. После получения заявки мы свяжемся
+              с вами для подтверждения заказа.
+            </p>
+
+          </div>
+
+        </div>
+
+
+        <div class="grid grid-cols-[80px_1fr] border-b border-white/10 px-8 py-8">
+
+          <div class="text-sm font-semibold text-[#c9a45b]">
+            03
+          </div>
+
+          <div>
+
+            <h3 class="text-lg font-semibold">
+              Куда осуществляется доставка?
+            </h3>
+
+            <p class="mt-3 text-sm leading-7 text-[#858585]">
+              Доставка доступна по России. Точный способ, стоимость
+              и сроки согласовываются после оформления заявки.
+            </p>
+
+          </div>
+
+        </div>
+
+
+        <div class="grid grid-cols-[80px_1fr] border-b border-white/10 px-8 py-8">
+
+          <div class="text-sm font-semibold text-[#c9a45b]">
+            04
+          </div>
+
+          <div>
+
+            <h3 class="text-lg font-semibold">
+              Как раскрывается аромат KUBLO?
+            </h3>
+
+            <p class="mt-3 text-sm leading-7 text-[#858585]">
+              В начале композиция звучит пряно и терпко благодаря
+              листьям табака. Затем появляется мягкая ваниль,
+              а в финале остаётся сухой древесный шлейф.
+            </p>
+
+          </div>
+
+        </div>
+
+
+        <div class="grid grid-cols-[80px_1fr] px-8 py-8">
+
+          <div class="text-sm font-semibold text-[#c9a45b]">
+            05
+          </div>
+
+          <div>
+
+            <h3 class="text-lg font-semibold">
+              Можно ли заказать набор в подарок?
+            </h3>
+
+            <p class="mt-3 text-sm leading-7 text-[#858585]">
+              Да. Наборы подходят для подарка, а расширенные форматы
+              поставляются в более выразительной фирменной упаковке.
+              Пожелание можно указать в комментарии к заявке.
+            </p>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+  </main>
+
+
+  <!-- FOOTER -->
+  <footer class="border-t border-white/5 bg-[#030303]">
+
+    <div class="mx-auto flex max-w-7xl items-center justify-between px-8 py-8">
+
+      <div>
+
+        <div class="text-sm font-semibold tracking-[.24em] text-white">
+          KUBLO
+        </div>
+
+        <div class="mt-1 text-xs text-[#555]">
+          © 2026 KUBLO. Все права защищены.
+        </div>
+
+      </div>
+
+
+      <div class="flex items-center gap-7 text-xs text-[#707070]">
+
+        <a href="#how" class="nav-link">
+          Как заказать
+        </a>
+
+        <a href="#pricing" class="nav-link">
+          Наборы
+        </a>
+
+        <a href="#faq" class="nav-link">
+          FAQ
+        </a>
+
+      </div>
+
+    </div>
+
+  </footer>
+
+
+  <!-- ONLY FORM JAVASCRIPT -->
+  <script>
+    document.getElementById("orderForm").addEventListener("submit", function (event) {
+      event.preventDefault();
+
+      const name = document.getElementById("name").value.trim();
+      const phone = document.getElementById("phone").value.trim();
+      const tariff = document.getElementById("tariff").value;
+
+      if (name && phone && tariff) {
+        alert("Заявка отправлена! Мы свяжемся с вами в течение дня.");
+      } else {
+        alert("Пожалуйста, заполните имя и телефон и выберите набор.");
+      }
+    });
+  </script>
+
+</body>
+</html>
