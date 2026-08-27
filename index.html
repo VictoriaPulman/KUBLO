@@ -7,6 +7,7 @@
 
   <script src="https://cdn.tailwindcss.com"></script>
 
+
   <style>
     :root {
       --gold: #c9a45b;
@@ -1259,6 +1260,30 @@
   <script>
     // Сюда мы вернули вашу рабочую ссылку на Google Таблицу!
     const scriptURL = "https://script.google.com/macros/s/AKfycbxoasQGIEyjbHfZhSe-qE5xXZHpbftm55UgXTR2VmXLZXqeq6sYTM7aJ3r3QIZMvYD9sA/exec";
+    const phoneInput = document.getElementById("phone");
+    if (phoneInput) {
+      phoneInput.addEventListener("input", function(e) {
+        let input = e.target.value.replace(/\D/g, ""); // Оставляем только цифры
+        
+        // Если первая цифра 7 или 8, убираем её, чтобы маска не дублировала
+        if (input.startsWith("7") || input.startsWith("8")) {
+          input = input.substring(1);
+        }
+        
+        // Ограничиваем ввод 10 цифрами самого номера
+        input = input.substring(0, 10);
+        
+        // Форматируем строку по шагам в красивый вид +7 (XXX) XXX-XX-XX
+        let formatted = "+7 ";
+        if (input.length > 0) formatted += "(" + input.substring(0, 3);
+        if (input.length >= 4) formatted += ") " + input.substring(3, 6);
+        if (input.length >= 7) formatted += "-" + input.substring(6, 8);
+        if (input.length >= 9) formatted += "-" + input.substring(8, 10);
+        
+        e.target.value = input.length === 0 ? "" : formatted;
+      });
+    
+}
     const form = document.getElementById("orderForm");
     const btn = document.getElementById("submitBtn");
 
